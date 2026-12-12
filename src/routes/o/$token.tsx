@@ -22,7 +22,8 @@ export const Route = createFileRoute("/o/$token")({
 });
 
 // Link-only: this page is where the buyer follows their order, then reviews the script
-// (stage 5) and watches the movie (stage 6). Nothing is emailed.
+// (stage 5) and watches the movie (stage 6). When the movie is delivered we also email the
+// buyer a link back here.
 function OrderPage() {
   const { token } = Route.useParams();
   const { paid } = Route.useSearch();
@@ -98,24 +99,28 @@ function OrderPage() {
       ) : null}
 
       {o.status === "animating" ? (
-        <div className="mt-6 rounded-2xl bg-paper p-4 ring-1 ring-line">
-          <p className="font-semibold">Animating your movie</p>
-          <div
-            className="mt-3 h-2 overflow-hidden rounded-full bg-cream-deep"
-            role="progressbar"
-            aria-valuenow={o.progress}
-            aria-valuemin={0}
-            aria-valuemax={100}
-          >
+        o.finishingSince || o.progress >= 98 ? (
+          <FinalRender since={o.finishingSince} />
+        ) : (
+          <div className="mt-6 rounded-2xl bg-paper p-4 ring-1 ring-line">
+            <p className="font-semibold">Animating your movie</p>
             <div
-              className="h-full rounded-full bg-evergreen transition-[width] duration-700"
-              style={{ width: `${Math.max(4, o.progress)}%` }}
-            />
+              className="mt-3 h-2 overflow-hidden rounded-full bg-cream-deep"
+              role="progressbar"
+              aria-valuenow={o.progress}
+              aria-valuemin={0}
+              aria-valuemax={100}
+            >
+              <div
+                className="h-full rounded-full bg-evergreen transition-[width] duration-700"
+                style={{ width: `${Math.max(4, o.progress)}%` }}
+              />
+            </div>
+            <p className="mt-2 text-sm text-ink-soft">
+              {o.progress}% done. You can close this page; the movie will be here when it's ready.
+            </p>
           </div>
-          <p className="mt-2 text-sm text-ink-soft">
-            {o.progress}% done. You can close this page; the movie will be here when it's ready.
-          </p>
-        </div>
+        )
       ) : null}
 
       {o.status !== "pending_payment" &&
@@ -148,7 +153,7 @@ function OrderPage() {
         <SaveLink
           url={url}
           title="Keep this link: your script and movie will appear here"
-          note="We don't send emails. Bookmark this page or save the link somewhere safe. Anyone with it can see your order."
+          note="We'll also email you this link when your movie is ready. Anyone with it can see your order."
         />
       )}
       <p className="mt-6">
@@ -161,6 +166,38 @@ function OrderPage() {
         </Link>
       </p>
     </Shell>
+  );
+}
+
+const FINAL_RENDER_MS = 24 * 3600_000;
+
+/** Last step (the final render): a countdown to the 24-hour promise instead of a stuck bar. */
+function FinalRender({ since }: { since: string | null }) {
+  const [start] = useState(() => (since ? Date.parse(since) : Date.now()));
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
+  const left = Math.max(0, start + FINAL_RENDER_MS - now);
+  const pad = (n: number) => String(Math.floor(n)).padStart(2, "0");
+  const clock = `${pad(left / 3600_000)}:${pad((left / 60_000) % 60)}:${pad((left / 1000) % 60)}`;
+  return (
+    <div className="mt-6 rounded-2xl bg-paper p-4 ring-1 ring-line">
+      <p className="font-semibold">Final touches: putting your movie together</p>
+      <p
+        className="mt-3 font-display text-4xl font-semibold tabular-nums text-evergreen"
+        role="timer"
+        aria-label="Time left at most"
+      >
+        {clock}
+      </p>
+      <p className="mt-1 text-xs uppercase tracking-wide text-ink-soft">ready within</p>
+      <p className="mt-3 text-sm text-ink-soft">
+        Every scene is animated. We're adding the music, narration and titles, usually in well under
+        an hour. You can close this page: we'll email you the download link the moment it's ready.
+      </p>
+    </div>
   );
 }
 

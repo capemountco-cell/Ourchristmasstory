@@ -132,6 +132,8 @@ export type OrderView = {
   addons: string[];
   /** While animating: share of the production jobs done, 0-100. */
   progress: number;
+  /** While animating: when the last clip finished and the final render began (ISO), else null. */
+  finishingSince: string | null;
   script: ScriptView | null;
   delivery: DeliveryView | null;
   reviewed: boolean;

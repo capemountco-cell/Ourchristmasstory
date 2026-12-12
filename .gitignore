@@ -32,3 +32,4 @@ dist-ssr
 *.sw?
 edge/dist
 scratch/
+deliveries/

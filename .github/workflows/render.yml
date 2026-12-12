@@ -6,7 +6,9 @@ name: render
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    # Off the :00/:15 marks, where GitHub drops the most scheduled runs. xmas-api also
+    # dispatches this workflow as soon as an order is ready (XMAS_GITHUB_DISPATCH_TOKEN).
+    - cron: "4,19,34,49 * * * *"
   workflow_dispatch: {}
   repository_dispatch:
     types: [render]

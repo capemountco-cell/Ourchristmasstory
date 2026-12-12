@@ -55,6 +55,8 @@ import {
   type Prediction,
   Throttled,
 } from "./replicate";
+import { sendDeliveredEmail } from "./email";
+import { dispatchRender } from "./github";
 import { sweep } from "./retention";
 
 type Step =
@@ -1140,12 +1142,55 @@ export async function finishRender(body: { jobId: string; runId: string; outputs
     .single();
   if (poster?.image_path) await asset(order, "poster", poster.image_path);
   await succeed(job);
-  await db
+  const { data: delivered } = await db
     .from("xmas_orders")
     .update({ status: "delivered", delivered_at: now() })
     .eq("id", order.id)
-    .eq("status", "animating");
+    .eq("status", "animating")
+    .select("id")
+    .maybeSingle();
   console.log(`order ${order.id} delivered`);
+  if (delivered) {
+    const { data: p } = await db
+      .from("xmas_posters")
+      .select("title")
+      .eq("draft_id", order.draft_id)
+      .maybeSingle();
+    await sendDeliveredEmail(order, (p?.title as string | undefined) ?? "Your Christmas movie");
+  }
+}
+
+const KICK_EVERY_MS = 10 * 60_000;
+
+/**
+ * Orders whose clips are all done wait for the render worker. Start the workflow for them
+ * now rather than on GitHub's next (unreliable) cron run; again every 10 minutes while
+ * one is still waiting, in case a run was dropped.
+ */
+async function kickRenders() {
+  const { data } = await db
+    .from("xmas_jobs")
+    .select(JOB_COLS)
+    .eq("step", "assemble")
+    .eq("status", "queued")
+    .not("order_id", "is", null)
+    .limit(20);
+  const waiting: OrderJob[] = [];
+  for (const j of (data ?? []) as OrderJob[]) {
+    const jobs = await orderJobs(j.order_id);
+    if (jobs.every((x) => x.step === "assemble" || x.status === "succeeded")) waiting.push(j);
+  }
+  if (!waiting.length) return;
+  const kicked = (j: OrderJob) => Date.parse(String(j.output?.["kicked_at"] ?? 0)) || 0;
+  if (Math.max(...waiting.map(kicked)) > Date.now() - KICK_EVERY_MS) return;
+  if (!(await dispatchRender())) return;
+  const at = now();
+  for (const j of waiting)
+    await db
+      .from("xmas_jobs")
+      .update({ output: { ...(j.output ?? {}), kicked_at: at } })
+      .eq("id", j.id)
+      .eq("status", "queued");
 }
 
 export async function failRender(body: { jobId: string; runId: string; error: string }) {
@@ -1180,6 +1225,7 @@ export async function tick() {
       console.warn(`LATE: order ${o.id} is over 20h since approval`);
     }
   }
+  await kickRenders().catch((e) => console.error("kick renders", e));
   // Once an hour (pg_cron calls every minute): retention sweep.
   if (new Date().getUTCMinutes() === 17)
     EdgeRuntime.waitUntil(sweep().catch((e) => console.error("sweep", e)));

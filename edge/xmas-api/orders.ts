@@ -1,7 +1,8 @@
 // Preview page data, checkout, order pages and the Stripe webhook.
 //
 // Link-only: the preview token (/p/[token]) and the order token (/o/[token]) in the
-// URL are the keys. No email is sent; Stripe's buyer email is kept for admin/refunds.
+// URL are the keys. The only email is "your movie is ready" (email.ts), sent to Stripe's
+// buyer email when the render is delivered.
 
 import { castOf, displayName, posterTitle } from "../../src/lib/ai/brief";
 import type {
@@ -408,7 +409,9 @@ export async function orderView(token: unknown): Promise<OrderView> {
     totalCents: order.amount_cents,
     paidAt: order.paid_at,
     addons: full.addons,
-    progress: order.status === "animating" ? await progressOf(order.id) : 0,
+    ...(order.status === "animating"
+      ? await progressOf(order.id)
+      : { progress: 0, finishingSince: null }),
     script: ["review_script", "animating", "delivered"].includes(order.status)
       ? await scriptView(full)
       : null,
@@ -419,11 +422,18 @@ export async function orderView(token: unknown): Promise<OrderView> {
   };
 }
 
-async function progressOf(orderId: string): Promise<number> {
+async function progressOf(
+  orderId: string,
+): Promise<{ progress: number; finishingSince: string | null }> {
   const jobs = (await orderJobs(orderId)).filter((j) => j.step !== "script");
-  if (!jobs.length) return 0;
+  if (!jobs.length) return { progress: 0, finishingSince: null };
   const done = jobs.filter((j) => j.status === "succeeded").length;
-  return Math.min(99, Math.round((done / jobs.length) * 100));
+  const progress = Math.min(99, Math.round((done / jobs.length) * 100));
+  // Every clip, voice and track is done: only the final render is left.
+  const parts = jobs.filter((j) => j.step !== "assemble");
+  const finishing = parts.length > 0 && parts.every((j) => j.status === "succeeded");
+  const last = Math.max(...parts.map((j) => Date.parse(j.updated_at)));
+  return { progress, finishingSince: finishing ? new Date(last).toISOString() : null };
 }
 
 async function scriptView(

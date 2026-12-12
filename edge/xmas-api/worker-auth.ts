@@ -6,7 +6,9 @@ import { env, HttpError } from "./db";
 
 const ISSUER = "https://token.actions.githubusercontent.com";
 const AUDIENCE = "xmas-render";
-const REPO = "capemountco-cell/ourcs";
+// GitHub puts the repository's exact name in the token; compare without case so a rename
+// of its casing cannot lock the worker out again.
+const REPO = "capemountco-cell/ourchristmasstory";
 const WORKFLOW = `${REPO}/.github/workflows/render.yml@`;
 
 type Jwk = JsonWebKey & { kid?: string };
@@ -57,9 +59,10 @@ async function verifyGithub(token: string): Promise<boolean> {
   return (
     c["iss"] === ISSUER &&
     c["aud"] === AUDIENCE &&
-    c["repository"] === REPO &&
+    typeof c["repository"] === "string" &&
+    c["repository"].toLowerCase() === REPO &&
     typeof c["workflow_ref"] === "string" &&
-    c["workflow_ref"].startsWith(WORKFLOW) &&
+    c["workflow_ref"].toLowerCase().startsWith(WORKFLOW) &&
     typeof c["exp"] === "number" &&
     c["exp"] > t &&
     (typeof c["nbf"] !== "number" || c["nbf"] <= t + 60)
