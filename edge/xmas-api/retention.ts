@@ -27,7 +27,7 @@ async function removeFolder(bucket: string, prefix: string): Promise<number> {
 const ago = (days: number) => new Date(Date.now() - days * DAY).toISOString();
 
 export async function sweep() {
-  const out = { uploads: 0, drafts: 0, orders: 0 };
+  const out = { uploads: 0, drafts: 0, orders: 0, orphans: 0 };
 
   // Photos left behind by drafts older than 7 days.
   const { data: folders } = await db.storage.from(UPLOADS).list("", { limit: 1000 });
@@ -83,6 +83,25 @@ export async function sweep() {
     await db.from("xmas_assets").delete().eq("order_id", o.id);
     out.orders++;
   }
-  if (out.uploads || out.drafts || out.orders) console.log("retention sweep", out);
+  // Media left behind by drafts or orders that no longer exist (deleted by hand or above).
+  // Only uuid-named folders: samples/ and tests/ are kept.
+  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+  const folderIds = async (prefix: string) =>
+    ((await db.storage.from(MEDIA).list(prefix, { limit: 1000 })).data ?? [])
+      .filter((f) => !f.id && UUID.test(f.name))
+      .map((f) => f.name);
+  const missing = async (table: string, ids: string[]) => {
+    if (!ids.length) return [];
+    const { data, error } = await db.from(table).select("id").in("id", ids);
+    if (error) return []; // never delete on a failed lookup
+    const known = new Set((data ?? []).map((r) => r.id as string));
+    return ids.filter((i) => !known.has(i));
+  };
+  for (const id of await missing("xmas_drafts", await folderIds("")))
+    out.orphans += await removeFolder(MEDIA, id);
+  for (const id of await missing("xmas_orders", await folderIds("orders")))
+    out.orphans += await removeFolder(MEDIA, `orders/${id}`);
+
+  if (out.uploads || out.drafts || out.orders || out.orphans) console.log("retention sweep", out);
   return out;
 }
