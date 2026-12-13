@@ -15,3 +15,10 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 });
+
+describe("Ad landing routes", () => {
+  it("matches /for/$angle for an ad angle", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/for/not-another-candle").at(-1)?.routeId).toBe("/for/$angle");
+  });
+});

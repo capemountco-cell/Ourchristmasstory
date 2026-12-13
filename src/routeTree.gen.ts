@@ -17,6 +17,8 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as CreateIndexRouteImport } from './routes/create/index'
 import { Route as CreateNodeRouteImport } from './routes/create/$node'
+import { Route as ForIndexRouteImport } from './routes/for/index'
+import { Route as ForAngleRouteImport } from './routes/for/$angle'
 import { Route as OTokenRouteImport } from './routes/o/$token'
 import { Route as PTokenRouteImport } from './routes/p/$token'
 import { Route as STokenRouteImport } from './routes/s/$token'
@@ -61,6 +63,16 @@ const CreateNodeRoute = CreateNodeRouteImport.update({
   path: '/create/$node',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForIndexRoute = ForIndexRouteImport.update({
+  id: '/for/',
+  path: '/for/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForAngleRoute = ForAngleRouteImport.update({
+  id: '/for/$angle',
+  path: '/for/$angle',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OTokenRoute = OTokenRouteImport.update({
   id: '/o/$token',
   path: '/o/$token',
@@ -85,10 +97,12 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/create/$node': typeof CreateNodeRoute
+  '/for/$angle': typeof ForAngleRoute
   '/o/$token': typeof OTokenRoute
   '/p/$token': typeof PTokenRoute
   '/s/$token': typeof STokenRoute
   '/create/': typeof CreateIndexRoute
+  '/for/': typeof ForIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -98,10 +112,12 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/create/$node': typeof CreateNodeRoute
+  '/for/$angle': typeof ForAngleRoute
   '/o/$token': typeof OTokenRoute
   '/p/$token': typeof PTokenRoute
   '/s/$token': typeof STokenRoute
   '/create': typeof CreateIndexRoute
+  '/for': typeof ForIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -112,10 +128,12 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/create/$node': typeof CreateNodeRoute
+  '/for/$angle': typeof ForAngleRoute
   '/o/$token': typeof OTokenRoute
   '/p/$token': typeof PTokenRoute
   '/s/$token': typeof STokenRoute
   '/create/': typeof CreateIndexRoute
+  '/for/': typeof ForIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -127,10 +145,12 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/create/$node'
+    | '/for/$angle'
     | '/o/$token'
     | '/p/$token'
     | '/s/$token'
     | '/create/'
+    | '/for/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -140,10 +160,12 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/create/$node'
+    | '/for/$angle'
     | '/o/$token'
     | '/p/$token'
     | '/s/$token'
     | '/create'
+    | '/for'
   id:
     | '__root__'
     | '/'
@@ -153,10 +175,12 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/create/$node'
+    | '/for/$angle'
     | '/o/$token'
     | '/p/$token'
     | '/s/$token'
     | '/create/'
+    | '/for/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -167,10 +191,12 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
   CreateNodeRoute: typeof CreateNodeRoute
+  ForAngleRoute: typeof ForAngleRoute
   OTokenRoute: typeof OTokenRoute
   PTokenRoute: typeof PTokenRoute
   STokenRoute: typeof STokenRoute
   CreateIndexRoute: typeof CreateIndexRoute
+  ForIndexRoute: typeof ForIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -231,6 +257,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CreateNodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/for/': {
+      id: '/for/'
+      path: '/for'
+      fullPath: '/for/'
+      preLoaderRoute: typeof ForIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/for/$angle': {
+      id: '/for/$angle'
+      path: '/for/$angle'
+      fullPath: '/for/$angle'
+      preLoaderRoute: typeof ForAngleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/o/$token': {
       id: '/o/$token'
       path: '/o/$token'
@@ -263,10 +303,12 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
   CreateNodeRoute: CreateNodeRoute,
+  ForAngleRoute: ForAngleRoute,
   OTokenRoute: OTokenRoute,
   PTokenRoute: PTokenRoute,
   STokenRoute: STokenRoute,
   CreateIndexRoute: CreateIndexRoute,
+  ForIndexRoute: ForIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
