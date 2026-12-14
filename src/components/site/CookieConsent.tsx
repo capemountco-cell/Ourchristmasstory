@@ -37,8 +37,9 @@ export function CookieConsent() {
     >
       <p className="font-semibold">Cookies</p>
       <p className="mt-1 text-sm text-ink-soft">
-        We use essential storage to keep your draft and order working. With your permission we'd
-        also measure visits and ads. You can change this any time under "Cookie settings".
+        We use essential storage to keep your draft and order working, and DataFast analytics to
+        count visits. With your permission we'd also measure ads. You can change this any time under
+        "Cookie settings".
       </p>
       {custom ? (
         <div className="mt-3 space-y-2 text-sm">

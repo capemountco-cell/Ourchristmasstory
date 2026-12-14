@@ -63,8 +63,10 @@ function Page() {
       </p>
       <h2>Cookies</h2>
       <p>
-        We use essential browser storage to keep your draft and order working. Analytics or
-        advertising cookies are only used if you allow them; you can change your choice under
+        We use essential browser storage to keep your draft and order working. We also use DataFast,
+        a privacy-friendly analytics service, to count visits and see which pages are used. It sets
+        its own cookies to recognise a returning visitor and session, and runs for every visitor.
+        Advertising cookies are only used if you allow them; you can change your choice under
         “Cookie settings” at the bottom of any page.
       </p>
       <h2>Your rights</h2>

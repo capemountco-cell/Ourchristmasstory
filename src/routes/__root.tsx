@@ -97,6 +97,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/brand/icon-192.png", type: "image/png", sizes: "192x192" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
+    scripts: [
+      {
+        defer: true,
+        "data-website-id": "dfid_1JzM3XA8WQns6RwuSGOew",
+        "data-domain": "ourchristmasstory.org",
+        src: "https://datafa.st/js/script.js",
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
