@@ -99,6 +99,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       {
+        // DataFast queue: keeps goals fired before the deferred script below has loaded.
+        id: "datafast-queue",
+        children:
+          "window.datafast=window.datafast||function(){(window.datafast.q=window.datafast.q||[]).push(arguments)};",
+      },
+      {
         defer: true,
         "data-website-id": "dfid_1JzM3XA8WQns6RwuSGOew",
         "data-domain": "ourchristmasstory.org",

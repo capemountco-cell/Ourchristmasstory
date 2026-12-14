@@ -9,6 +9,7 @@ import type {
   SampleView,
   ShareView,
   ReviewView,
+  CheckoutRequest,
   CheckoutResponse,
   OrderView,
   PreviewView,
@@ -90,11 +91,16 @@ export const api = {
   length: (length: string) => call<DraftState>("POST", "/length", { length }),
   preview: (token: string) =>
     call<PreviewView>("GET", `/preview?token=${encodeURIComponent(token)}`),
-  checkout: (token: string, length: string, addons: string[]) =>
+  checkout: (
+    token: string,
+    length: string,
+    addons: string[],
+    analytics?: CheckoutRequest["analytics"],
+  ) =>
     call<CheckoutResponse>(
       "POST",
       "/checkout",
-      { token, length, addons },
+      { token, length, addons, analytics },
       adminKey.get() ? { "x-admin-key": adminKey.get()! } : undefined,
     ),
   order: (token: string) => call<OrderView>("GET", `/order?token=${encodeURIComponent(token)}`),

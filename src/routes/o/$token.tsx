@@ -11,6 +11,7 @@ import { api, ApiFailure } from "@/lib/api";
 import type { OrderStatus, OrderView } from "@/lib/api-types";
 import { BRAND_NAME } from "@/lib/brand";
 import { formatPrice } from "@/lib/pricing";
+import { trackOnce } from "@/lib/track";
 
 export const Route = createFileRoute("/o/$token")({
   validateSearch: (s: Record<string, unknown>): { paid?: 1 | undefined } =>
@@ -45,6 +46,12 @@ function OrderPage() {
   const qc = useQueryClient();
   const [url, setUrl] = useState("");
   useEffect(() => setUrl(window.location.origin + window.location.pathname), []);
+  // DataFast: back from Stripe and the payment is confirmed. Once per order.
+  const status = q.data?.status;
+  useEffect(() => {
+    if (paid && status && status !== "pending_payment" && status !== "refunded")
+      trackOnce(`purchase:${token}`, "purchase_completed");
+  }, [paid, status, token]);
 
   if (q.isPending) return <Shell>{<Spinner />}</Shell>;
   if (q.isError)

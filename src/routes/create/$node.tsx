@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Navigate, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { FunnelShell } from "@/components/funnel/FunnelShell";
 import { FunnelError, FunnelLoading } from "@/components/funnel/Loading";
@@ -12,6 +12,7 @@ import type { DraftState } from "@/lib/api-types";
 import { BRAND_NAME } from "@/lib/brand";
 import { AnswerError, applyAnswer, type ScreenInput } from "@/lib/funnel/apply";
 import { getNode, previousOf, progressOf, resolvePath } from "@/lib/funnel/graph";
+import { track, trackOnce } from "@/lib/track";
 
 export const Route = createFileRoute("/create/$node")({
   ssr: false,
@@ -34,6 +35,7 @@ function FunnelPage() {
   const navigate = useNavigate();
   const save = useSaveQueue();
   const [flash, setFlash] = useState<{ node: string; message: string } | null>(null);
+  useStepGoal(nodeId, draft.data);
 
   if (draft.isPending) return <FunnelLoading />;
   if (draft.isError)
@@ -131,4 +133,17 @@ function FunnelPage() {
 
 function rethrow(e: unknown): never {
   throw new Error(e instanceof ApiFailure ? e.message : "Something went wrong.");
+}
+
+/** DataFast: one `funnel_step` per screen shown, plus `funnel_started` once per draft. */
+function useStepGoal(nodeId: string, state: DraftState | undefined) {
+  const last = useRef<string | null>(null);
+  useEffect(() => {
+    if (!state || last.current === nodeId) return;
+    const { path } = resolvePath(state.answers);
+    if (!path.includes(nodeId)) return; // about to redirect
+    last.current = nodeId;
+    if (path[0] === nodeId) trackOnce(`start:${state.previewToken}`, "funnel_started");
+    track("funnel_step", { step: nodeId, step_number: path.indexOf(nodeId) + 1 });
+  }, [nodeId, state]);
 }
