@@ -11,7 +11,6 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { Analytics } from "../components/site/Analytics";
 import { CookieConsent } from "../components/site/CookieConsent";
 import { BRAND_NAME } from "../lib/brand";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -98,6 +97,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/brand/icon-192.png", type: "image/png", sizes: "192x192" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
+    scripts: [
+      {
+        defer: true,
+        "data-website-id": "dfid_1JzM3XA8WQns6RwuSGOew",
+        "data-domain": "ourchristmasstory.org",
+        src: "https://datafa.st/js/script.js",
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -127,7 +134,6 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <CookieConsent />
-      <Analytics />
     </QueryClientProvider>
   );
 }
