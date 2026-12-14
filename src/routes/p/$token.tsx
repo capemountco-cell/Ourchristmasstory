@@ -21,6 +21,7 @@ import { SampleMovie } from "@/components/site/SampleMovie";
 import { adminApi, adminKey, api, ApiFailure } from "@/lib/api";
 import type { PreviewView, ReviewView } from "@/lib/api-types";
 import { BRAND_NAME } from "@/lib/brand";
+import { datafastIds, track, trackOnce } from "@/lib/track";
 import {
   ADDONS,
   BUNDLE_PARTS,
@@ -91,6 +92,7 @@ function Centered({ children }: { children: ReactNode }) {
 function Preview({ p, token }: { p: PreviewView; token: string }) {
   const [url, setUrl] = useState("");
   useEffect(() => setUrl(window.location.href), []);
+  useEffect(() => trackOnce(`preview:${token}`, "preview_reached"), [token]);
   const deadline = new Date(p.deadline);
   const late = Date.now() > deadline.getTime();
   const ordered = p.order && p.order.status !== "pending_payment" ? p.order : null;
@@ -383,8 +385,13 @@ function OrderBlock({ p, token }: { p: PreviewView; token: string }) {
   const pay = async () => {
     setBusy(true);
     setErr(null);
+    track("checkout_started", {
+      length,
+      addons: addons.join("+") || "none",
+      value: (total.totalCents / 100).toFixed(2),
+    });
     try {
-      const { url } = await api.checkout(token, length, addons);
+      const { url } = await api.checkout(token, length, addons, datafastIds());
       window.location.assign(url);
     } catch (e) {
       setErr(e instanceof Error ? e.message : "Something went wrong.");

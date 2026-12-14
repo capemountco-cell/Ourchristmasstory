@@ -232,7 +232,7 @@ export async function checkout(req: Request, body: CheckoutRequest): Promise<Che
   const session = await stripe<CheckoutSession>("POST", "/checkout/sessions", {
     mode: "payment",
     client_reference_id: order.id,
-    metadata: { order_id: order.id, app: "xmas" },
+    metadata: { order_id: order.id, app: "xmas", ...datafastMetadata(body.analytics) },
     payment_intent_data: {
       metadata: { order_id: order.id, app: "xmas" },
       description: `${BRAND_NAME}: ${posterTitle(d.answers)}`,
@@ -256,6 +256,15 @@ export async function checkout(req: Request, body: CheckoutRequest): Promise<Che
     db.from("xmas_drafts").update({ length: q.length }).eq("id", d.id),
   ]);
   return { url: session.url };
+}
+
+/** DataFast revenue attribution: its visitor/session ids on the Checkout Session metadata. */
+function datafastMetadata(a: CheckoutRequest["analytics"]): Record<string, string> {
+  const ok = (v: unknown): v is string => typeof v === "string" && /^[A-Za-z0-9_-]{1,100}$/.test(v);
+  const m: Record<string, string> = {};
+  if (ok(a?.visitorId)) m["datafast_visitor_id"] = a.visitorId;
+  if (ok(a?.sessionId)) m["datafast_session_id"] = a.sessionId;
+  return m;
 }
 
 // ----------------------------------------------------------------------------- payment events

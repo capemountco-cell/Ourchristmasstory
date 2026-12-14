@@ -117,7 +117,13 @@ export type PreviewView = {
   order: { token: string; status: OrderStatus } | null;
 };
 
-export type CheckoutRequest = { token: string; length: string; addons: string[] };
+export type CheckoutRequest = {
+  token: string;
+  length: string;
+  addons: string[];
+  /** DataFast cookies, copied onto the Stripe session so revenue is attributed. */
+  analytics?: { visitorId?: string; sessionId?: string };
+};
 export type CheckoutResponse = { url: string };
 
 export type OrderView = {

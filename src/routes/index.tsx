@@ -40,10 +40,12 @@ function Cta({
   className = "",
   tone = "gold",
   children = "Start my free preview",
+  location,
 }: {
   className?: string;
   tone?: "gold" | "green";
   children?: ReactNode;
+  location: string;
 }) {
   const colors =
     tone === "gold"
@@ -52,6 +54,8 @@ function Cta({
   return (
     <Link
       to="/create"
+      data-fast-goal="start_preview_click"
+      data-fast-goal-location={location}
       className={`inline-flex min-h-tap items-center justify-center gap-2 rounded-full px-8 text-lg font-semibold shadow-[0_14px_30px_-14px_rgba(0,0,0,0.5)] transition ${colors} ${className}`}
     >
       {children} <ArrowRight className="size-5" aria-hidden />
@@ -132,6 +136,8 @@ function Header() {
         <div className="flex justify-end">
           <Link
             to="/create"
+            data-fast-goal="start_preview_click"
+            data-fast-goal-location="header"
             className="hidden min-h-11 items-center rounded-full bg-gold px-5 text-sm font-semibold text-evergreen-deep hover:brightness-105 md:inline-flex"
           >
             Start free preview
@@ -184,7 +190,7 @@ function Hero() {
           Press play: Matt &amp; Jess, ten Christmases in.
         </p>
         <div className="mt-6 flex flex-col items-center gap-3 sm:mt-8 sm:gap-4">
-          <Cta className="w-full max-w-xs sm:w-auto sm:max-w-none" />
+          <Cta location="hero" className="w-full max-w-xs sm:w-auto sm:max-w-none" />
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-1.5 text-sm text-cream/85 sm:text-base">
             {[
               "Free preview, no card needed",
@@ -264,7 +270,10 @@ function Posters() {
           </figure>
         ))}
       </div>
-      <Cta className="mt-10 w-full max-w-xs sm:mt-14 sm:w-auto sm:max-w-none">
+      <Cta
+        location="how_it_works"
+        className="mt-10 w-full max-w-xs sm:mt-14 sm:w-auto sm:max-w-none"
+      >
         See my poster free
       </Cta>
     </section>
@@ -341,7 +350,7 @@ function HowItWorks() {
         ))}
       </ol>
       <div className="mt-10 text-center">
-        <Cta tone="green" className="w-full max-w-xs sm:w-auto sm:max-w-none" />
+        <Cta location="mid_page" tone="green" className="w-full max-w-xs sm:w-auto sm:max-w-none" />
       </div>
     </Section>
   );
@@ -557,7 +566,11 @@ function Guarantee() {
           If your movie isn't what you hoped for, tell us within 14 days of delivery and we'll
           refund you in full. No forms, no fuss.
         </p>
-        <Cta tone="green" className="mt-8 w-full max-w-xs sm:w-auto sm:max-w-none" />
+        <Cta
+          location="pricing"
+          tone="green"
+          className="mt-8 w-full max-w-xs sm:w-auto sm:max-w-none"
+        />
         <p className="mt-4 flex items-center justify-center gap-1.5 text-sm text-ink-soft">
           <Lock className="size-3.5" aria-hidden /> Secure checkout by Stripe · Visa, Mastercard,
           Amex, Apple Pay, Google Pay
@@ -573,6 +586,8 @@ function MobileBar() {
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-cream/95 px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-10px_24px_-12px_rgba(0,0,0,0.3)] backdrop-blur sm:hidden">
       <Link
         to="/create"
+        data-fast-goal="start_preview_click"
+        data-fast-goal-location="mobile_bar"
         className="flex min-h-13 items-center justify-center rounded-full bg-evergreen text-lg font-semibold text-cream"
       >
         Start my free preview
