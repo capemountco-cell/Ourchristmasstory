@@ -1,10 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { Prose } from "@/components/site/Prose";
+import { pageHead } from "@/lib/seo";
 import { BRAND_NAME, SITE_URL } from "@/lib/brand";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({ meta: [{ title: `Privacy · ${BRAND_NAME}` }] }),
+  head: () =>
+    pageHead({
+      path: "/privacy",
+      title: `Privacy policy | ${BRAND_NAME}`,
+      description:
+        "How Our Christmas Story handles your answers, photos and order details, how long we keep them and your choices about analytics.",
+    }),
   component: Page,
 });
 
