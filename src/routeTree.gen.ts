@@ -14,7 +14,9 @@ import { Route as AaravosRouteImport } from './routes/aaravos'
 import { Route as HelpRouteImport } from './routes/help'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as LegalRouteImport } from './routes/legal'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WhyOurChristmasStoryRouteImport } from './routes/why-our-christmas-story'
 import { Route as CreateIndexRouteImport } from './routes/create/index'
@@ -52,9 +54,19 @@ const LegalRoute = LegalRouteImport.update({
   path: '/legal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -121,7 +133,9 @@ export interface FileRoutesByFullPath {
   '/help': typeof HelpRoute
   '/how-it-works': typeof HowItWorksRoute
   '/legal': typeof LegalRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/why-our-christmas-story': typeof WhyOurChristmasStoryRoute
   '/create/$node': typeof CreateNodeRoute
@@ -140,7 +154,9 @@ export interface FileRoutesByTo {
   '/help': typeof HelpRoute
   '/how-it-works': typeof HowItWorksRoute
   '/legal': typeof LegalRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/why-our-christmas-story': typeof WhyOurChristmasStoryRoute
   '/create/$node': typeof CreateNodeRoute
@@ -160,7 +176,9 @@ export interface FileRoutesById {
   '/help': typeof HelpRoute
   '/how-it-works': typeof HowItWorksRoute
   '/legal': typeof LegalRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/why-our-christmas-story': typeof WhyOurChristmasStoryRoute
   '/create/$node': typeof CreateNodeRoute
@@ -181,7 +199,9 @@ export interface FileRouteTypes {
     | '/help'
     | '/how-it-works'
     | '/legal'
+    | '/llms.txt'
     | '/privacy'
+    | '/sitemap.xml'
     | '/terms'
     | '/why-our-christmas-story'
     | '/create/$node'
@@ -200,7 +220,9 @@ export interface FileRouteTypes {
     | '/help'
     | '/how-it-works'
     | '/legal'
+    | '/llms.txt'
     | '/privacy'
+    | '/sitemap.xml'
     | '/terms'
     | '/why-our-christmas-story'
     | '/create/$node'
@@ -219,7 +241,9 @@ export interface FileRouteTypes {
     | '/help'
     | '/how-it-works'
     | '/legal'
+    | '/llms.txt'
     | '/privacy'
+    | '/sitemap.xml'
     | '/terms'
     | '/why-our-christmas-story'
     | '/create/$node'
@@ -239,7 +263,9 @@ export interface RootRouteChildren {
   HelpRoute: typeof HelpRoute
   HowItWorksRoute: typeof HowItWorksRoute
   LegalRoute: typeof LegalRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   PrivacyRoute: typeof PrivacyRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   WhyOurChristmasStoryRoute: typeof WhyOurChristmasStoryRoute
   CreateNodeRoute: typeof CreateNodeRoute
@@ -290,11 +316,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LegalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -383,7 +423,9 @@ const rootRouteChildren: RootRouteChildren = {
   HelpRoute: HelpRoute,
   HowItWorksRoute: HowItWorksRoute,
   LegalRoute: LegalRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   PrivacyRoute: PrivacyRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   WhyOurChristmasStoryRoute: WhyOurChristmasStoryRoute,
   CreateNodeRoute: CreateNodeRoute,
