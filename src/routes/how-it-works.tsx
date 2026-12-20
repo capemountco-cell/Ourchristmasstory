@@ -10,7 +10,7 @@ export const Route = createFileRoute("/how-it-works")({
   head: () =>
     pageHead({
       path: HOW_PATH,
-      title: `How a Personalized Christmas Movie Works | ${BRAND_NAME}`,
+      title: `How Our Christmas Movies Are Made | ${BRAND_NAME}`,
       description:
         "Six steps from your story to an animated Christmas movie: answer questions, add photos, preview free, approve the script, watch within 24 hours.",
       schema: [
