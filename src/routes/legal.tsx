@@ -1,10 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { Prose } from "@/components/site/Prose";
+import { pageHead } from "@/lib/seo";
 import { BRAND_NAME, SITE_URL } from "@/lib/brand";
 
 export const Route = createFileRoute("/legal")({
-  head: () => ({ meta: [{ title: `Legal notice · ${BRAND_NAME}` }] }),
+  head: () =>
+    pageHead({
+      path: "/legal",
+      title: `Legal notice | ${BRAND_NAME}`,
+      description:
+        "Who operates Our Christmas Story, and how our AI-made movies, characters and example images are created.",
+    }),
   component: Page,
 });
 

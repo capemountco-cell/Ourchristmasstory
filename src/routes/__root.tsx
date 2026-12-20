@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { CookieConsent } from "../components/site/CookieConsent";
 import { BRAND_NAME } from "../lib/brand";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { jsonLd, ORGANIZATION, WEBSITE } from "../lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -110,6 +111,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         "data-domain": "ourchristmasstory.org",
         src: "https://datafa.st/js/script.js",
       },
+      // Site-wide structured data. Pages add their own (Product, FAQPage, HowTo…).
+      jsonLd({ "@graph": [ORGANIZATION, WEBSITE] }),
     ],
   }),
   shellComponent: RootShell,

@@ -5,10 +5,13 @@ import { useState, type ReactNode } from "react";
 
 import { Logo } from "@/components/Logo";
 import { Footer } from "@/components/site/Footer";
+import { FaqList } from "@/components/site/PageShell";
 import { SampleMovie } from "@/components/site/SampleMovie";
 import { api } from "@/lib/api";
 import type { ReviewView } from "@/lib/api-types";
 import { BRAND_NAME } from "@/lib/brand";
+import { GENERAL_FAQ } from "@/lib/content/faq";
+import { HOW_PATH } from "@/lib/content/pages";
 import {
   ADDONS,
   BUNDLE_SAVING_CENTS,
@@ -17,20 +20,20 @@ import {
   LENGTHS,
   orderDeadline,
 } from "@/lib/pricing";
+import { faqPage, pageHead, PRODUCT } from "@/lib/seo";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: `${BRAND_NAME} · A Christmas movie starring the people you love` },
-      {
-        name: "description",
-        content:
-          "An animated Christmas movie starring the people you love, made from your story and a photo or two. Free preview, you approve the script, ready within 24 hours.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/",
+      title: `Personalized Christmas Movie | ${BRAND_NAME}`,
+      description:
+        "An animated Christmas movie starring your family, made from your story and a photo or two. Free preview, you approve the script, ready in 24 hours.",
+      image: false,
+      schema: [PRODUCT, faqPage(GENERAL_FAQ)],
+    }),
   component: Landing,
 });
 
@@ -75,6 +78,7 @@ function Landing() {
       <Reviews />
       <Pricing />
       <Guarantee />
+      <HomeFaq />
       <Footer />
       <MobileBar />
     </div>
@@ -574,6 +578,33 @@ function Guarantee() {
         <p className="mt-4 flex items-center justify-center gap-1.5 text-sm text-ink-soft">
           <Lock className="size-3.5" aria-hidden /> Secure checkout by Stripe · Visa, Mastercard,
           Amex, Apple Pay, Google Pay
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/** The general FAQ, collapsed, under everything else (FAQPage in this route's head). */
+function HomeFaq() {
+  return (
+    <section id="faq" className="scroll-mt-20 px-5 py-14 sm:py-20">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center font-display text-3xl font-semibold text-evergreen sm:text-4xl">
+          Questions
+        </h2>
+        <div className="mt-8">
+          <FaqList faqs={GENERAL_FAQ} />
+        </div>
+        <p className="mt-6 text-center text-ink-soft">
+          More in{" "}
+          <Link to="/help" className="underline">
+            Help
+          </Link>
+          , or see{" "}
+          <Link to={HOW_PATH} className="underline">
+            how it works
+          </Link>
+          .
         </p>
       </div>
     </section>

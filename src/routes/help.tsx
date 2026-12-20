@@ -2,44 +2,33 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Prose } from "@/components/site/Prose";
 import { BRAND_NAME } from "@/lib/brand";
+import { GENERAL_FAQ } from "@/lib/content/faq";
+import { breadcrumbs, faqPage, pageHead, type Faq } from "@/lib/seo";
 
 export const Route = createFileRoute("/help")({
-  head: () => ({ meta: [{ title: `Help · ${BRAND_NAME}` }] }),
+  head: () =>
+    pageHead({
+      path: "/help",
+      title: `Help and FAQ | ${BRAND_NAME}`,
+      description:
+        "Answers about your personalized Christmas movie: price, the free preview, photos, delivery times, script changes and our 14-day refund.",
+      schema: [faqPage(QA), breadcrumbs([["Help", "/help"]])],
+    }),
   component: Page,
 });
 
-const QA: [string, string][] = [
-  [
-    "Do I need to pay to see a preview?",
-    "No. You answer the questions, add photos, and see your characters, your poster and the story outline for free. You only pay if you want the movie.",
-  ],
-  [
-    "What photos work best?",
-    "A clear, well-lit photo of each person's face, looking at the camera, with no sunglasses. One good photo is enough. You can also describe someone instead.",
-  ],
-  [
-    "How long does it take?",
-    "The preview takes a few minutes. After you pay, your script is usually ready within a few hours. Once you approve it, the movie arrives within 24 hours.",
-  ],
-  [
-    "Where do I find my order?",
-    "On your order page. We don't send emails, so keep the link you saw after paying (bookmark it or save it somewhere safe). Your preview page also links to it.",
-  ],
-  [
-    "Can I change the story?",
-    "Yes. Before animation you read the script and can ask for changes to any chapter, up to two rounds.",
-  ],
-  ["What if I'm not happy?", "Tell us within 14 days of delivery and we'll refund you in full."],
-  [
-    "What happens to my photos?",
-    "They're deleted as soon as you approve your characters. See the privacy page for details.",
-  ],
+const QA: Faq[] = [
+  ...GENERAL_FAQ.filter((f) => f.q !== "What is Our Christmas Story?"),
+  {
+    q: "Where do I find my order?",
+    a: "On your order page. We don't send emails, so keep the link you saw after paying (bookmark it or save it somewhere safe). Your preview page also links to it.",
+  },
 ];
 
 function Page() {
   return (
     <Prose title="Help">
-      {QA.map(([q, a]) => (
+      {QA.map(({ q, a }) => (
         <section key={q}>
           <h2>{q}</h2>
           <p>{a}</p>

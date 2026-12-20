@@ -1,10 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { Prose } from "@/components/site/Prose";
+import { pageHead } from "@/lib/seo";
 import { BRAND_NAME } from "@/lib/brand";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({ meta: [{ title: `Terms · ${BRAND_NAME}` }] }),
+  head: () =>
+    pageHead({
+      path: "/terms",
+      title: `Terms of service | ${BRAND_NAME}`,
+      description:
+        "The terms for ordering a personalized Christmas movie from Our Christmas Story: payment, delivery, revisions and refunds.",
+    }),
   component: Page,
 });
 

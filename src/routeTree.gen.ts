@@ -12,13 +12,21 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AaravosRouteImport } from './routes/aaravos'
 import { Route as HelpRouteImport } from './routes/help'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as LegalRouteImport } from './routes/legal'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as WhyOurChristmasStoryRouteImport } from './routes/why-our-christmas-story'
 import { Route as CreateIndexRouteImport } from './routes/create/index'
 import { Route as CreateNodeRouteImport } from './routes/create/$node'
 import { Route as OTokenRouteImport } from './routes/o/$token'
 import { Route as PTokenRouteImport } from './routes/p/$token'
+import { Route as PersonalizedChristmasMovieIndexRouteImport } from './routes/personalized-christmas-movie/index'
+import { Route as PersonalizedChristmasMovieSlugRouteImport } from './routes/personalized-christmas-movie/$slug'
+import { Route as QuestionsIndexRouteImport } from './routes/questions/index'
+import { Route as QuestionsSlugRouteImport } from './routes/questions/$slug'
 import { Route as STokenRouteImport } from './routes/s/$token'
 
 const IndexRoute = IndexRouteImport.update({
@@ -36,9 +44,19 @@ const HelpRoute = HelpRouteImport.update({
   path: '/help',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LegalRoute = LegalRouteImport.update({
   id: '/legal',
   path: '/legal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -46,9 +64,19 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhyOurChristmasStoryRoute = WhyOurChristmasStoryRouteImport.update({
+  id: '/why-our-christmas-story',
+  path: '/why-our-christmas-story',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CreateIndexRoute = CreateIndexRouteImport.update({
@@ -71,6 +99,28 @@ const PTokenRoute = PTokenRouteImport.update({
   path: '/p/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PersonalizedChristmasMovieIndexRoute =
+  PersonalizedChristmasMovieIndexRouteImport.update({
+    id: '/personalized-christmas-movie/',
+    path: '/personalized-christmas-movie/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PersonalizedChristmasMovieSlugRoute =
+  PersonalizedChristmasMovieSlugRouteImport.update({
+    id: '/personalized-christmas-movie/$slug',
+    path: '/personalized-christmas-movie/$slug',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const QuestionsIndexRoute = QuestionsIndexRouteImport.update({
+  id: '/questions/',
+  path: '/questions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuestionsSlugRoute = QuestionsSlugRouteImport.update({
+  id: '/questions/$slug',
+  path: '/questions/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const STokenRoute = STokenRouteImport.update({
   id: '/s/$token',
   path: '/s/$token',
@@ -81,41 +131,65 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aaravos': typeof AaravosRoute
   '/help': typeof HelpRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/legal': typeof LegalRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/why-our-christmas-story': typeof WhyOurChristmasStoryRoute
   '/create/$node': typeof CreateNodeRoute
   '/o/$token': typeof OTokenRoute
   '/p/$token': typeof PTokenRoute
+  '/personalized-christmas-movie/$slug': typeof PersonalizedChristmasMovieSlugRoute
+  '/questions/$slug': typeof QuestionsSlugRoute
   '/s/$token': typeof STokenRoute
   '/create/': typeof CreateIndexRoute
+  '/personalized-christmas-movie/': typeof PersonalizedChristmasMovieIndexRoute
+  '/questions/': typeof QuestionsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aaravos': typeof AaravosRoute
   '/help': typeof HelpRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/legal': typeof LegalRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/why-our-christmas-story': typeof WhyOurChristmasStoryRoute
   '/create/$node': typeof CreateNodeRoute
   '/o/$token': typeof OTokenRoute
   '/p/$token': typeof PTokenRoute
+  '/personalized-christmas-movie/$slug': typeof PersonalizedChristmasMovieSlugRoute
+  '/questions/$slug': typeof QuestionsSlugRoute
   '/s/$token': typeof STokenRoute
   '/create': typeof CreateIndexRoute
+  '/personalized-christmas-movie': typeof PersonalizedChristmasMovieIndexRoute
+  '/questions': typeof QuestionsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/aaravos': typeof AaravosRoute
   '/help': typeof HelpRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/legal': typeof LegalRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/why-our-christmas-story': typeof WhyOurChristmasStoryRoute
   '/create/$node': typeof CreateNodeRoute
   '/o/$token': typeof OTokenRoute
   '/p/$token': typeof PTokenRoute
+  '/personalized-christmas-movie/$slug': typeof PersonalizedChristmasMovieSlugRoute
+  '/questions/$slug': typeof QuestionsSlugRoute
   '/s/$token': typeof STokenRoute
   '/create/': typeof CreateIndexRoute
+  '/personalized-christmas-movie/': typeof PersonalizedChristmasMovieIndexRoute
+  '/questions/': typeof QuestionsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -123,54 +197,86 @@ export interface FileRouteTypes {
     | '/'
     | '/aaravos'
     | '/help'
+    | '/how-it-works'
     | '/legal'
+    | '/llms.txt'
     | '/privacy'
+    | '/sitemap.xml'
     | '/terms'
+    | '/why-our-christmas-story'
     | '/create/$node'
     | '/o/$token'
     | '/p/$token'
+    | '/personalized-christmas-movie/$slug'
+    | '/questions/$slug'
     | '/s/$token'
     | '/create/'
+    | '/personalized-christmas-movie/'
+    | '/questions/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/aaravos'
     | '/help'
+    | '/how-it-works'
     | '/legal'
+    | '/llms.txt'
     | '/privacy'
+    | '/sitemap.xml'
     | '/terms'
+    | '/why-our-christmas-story'
     | '/create/$node'
     | '/o/$token'
     | '/p/$token'
+    | '/personalized-christmas-movie/$slug'
+    | '/questions/$slug'
     | '/s/$token'
     | '/create'
+    | '/personalized-christmas-movie'
+    | '/questions'
   id:
     | '__root__'
     | '/'
     | '/aaravos'
     | '/help'
+    | '/how-it-works'
     | '/legal'
+    | '/llms.txt'
     | '/privacy'
+    | '/sitemap.xml'
     | '/terms'
+    | '/why-our-christmas-story'
     | '/create/$node'
     | '/o/$token'
     | '/p/$token'
+    | '/personalized-christmas-movie/$slug'
+    | '/questions/$slug'
     | '/s/$token'
     | '/create/'
+    | '/personalized-christmas-movie/'
+    | '/questions/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AaravosRoute: typeof AaravosRoute
   HelpRoute: typeof HelpRoute
+  HowItWorksRoute: typeof HowItWorksRoute
   LegalRoute: typeof LegalRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   PrivacyRoute: typeof PrivacyRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  WhyOurChristmasStoryRoute: typeof WhyOurChristmasStoryRoute
   CreateNodeRoute: typeof CreateNodeRoute
   OTokenRoute: typeof OTokenRoute
   PTokenRoute: typeof PTokenRoute
+  PersonalizedChristmasMovieSlugRoute: typeof PersonalizedChristmasMovieSlugRoute
+  QuestionsSlugRoute: typeof QuestionsSlugRoute
   STokenRoute: typeof STokenRoute
   CreateIndexRoute: typeof CreateIndexRoute
+  PersonalizedChristmasMovieIndexRoute: typeof PersonalizedChristmasMovieIndexRoute
+  QuestionsIndexRoute: typeof QuestionsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -196,11 +302,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HelpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/legal': {
       id: '/legal'
       path: '/legal'
       fullPath: '/legal'
       preLoaderRoute: typeof LegalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -210,11 +330,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/why-our-christmas-story': {
+      id: '/why-our-christmas-story'
+      path: '/why-our-christmas-story'
+      fullPath: '/why-our-christmas-story'
+      preLoaderRoute: typeof WhyOurChristmasStoryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/create/': {
@@ -245,6 +379,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/personalized-christmas-movie/': {
+      id: '/personalized-christmas-movie/'
+      path: '/personalized-christmas-movie'
+      fullPath: '/personalized-christmas-movie/'
+      preLoaderRoute: typeof PersonalizedChristmasMovieIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/personalized-christmas-movie/$slug': {
+      id: '/personalized-christmas-movie/$slug'
+      path: '/personalized-christmas-movie/$slug'
+      fullPath: '/personalized-christmas-movie/$slug'
+      preLoaderRoute: typeof PersonalizedChristmasMovieSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/questions/': {
+      id: '/questions/'
+      path: '/questions'
+      fullPath: '/questions/'
+      preLoaderRoute: typeof QuestionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/questions/$slug': {
+      id: '/questions/$slug'
+      path: '/questions/$slug'
+      fullPath: '/questions/$slug'
+      preLoaderRoute: typeof QuestionsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/s/$token': {
       id: '/s/$token'
       path: '/s/$token'
@@ -259,14 +421,22 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AaravosRoute: AaravosRoute,
   HelpRoute: HelpRoute,
+  HowItWorksRoute: HowItWorksRoute,
   LegalRoute: LegalRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   PrivacyRoute: PrivacyRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  WhyOurChristmasStoryRoute: WhyOurChristmasStoryRoute,
   CreateNodeRoute: CreateNodeRoute,
   OTokenRoute: OTokenRoute,
   PTokenRoute: PTokenRoute,
+  PersonalizedChristmasMovieSlugRoute: PersonalizedChristmasMovieSlugRoute,
+  QuestionsSlugRoute: QuestionsSlugRoute,
   STokenRoute: STokenRoute,
   CreateIndexRoute: CreateIndexRoute,
+  PersonalizedChristmasMovieIndexRoute: PersonalizedChristmasMovieIndexRoute,
+  QuestionsIndexRoute: QuestionsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
