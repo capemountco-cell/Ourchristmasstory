@@ -324,3 +324,8 @@
     animation: none;
   }
 }
+
+/* Lovable's floating "Edit with Lovable" badge covers our bottom buttons on phones. */
+#lovable-badge {
+  display: none !important;
+}
