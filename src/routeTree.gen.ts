@@ -12,9 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AaravosRouteImport } from './routes/aaravos'
 import { Route as HelpRouteImport } from './routes/help'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as WhyOurChristmasStoryRouteImport } from './routes/why-our-christmas-story'
 import { Route as CreateIndexRouteImport } from './routes/create/index'
 import { Route as CreateNodeRouteImport } from './routes/create/$node'
 import { Route as OTokenRouteImport } from './routes/o/$token'
@@ -36,6 +38,11 @@ const HelpRoute = HelpRouteImport.update({
   path: '/help',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LegalRoute = LegalRouteImport.update({
   id: '/legal',
   path: '/legal',
@@ -49,6 +56,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhyOurChristmasStoryRoute = WhyOurChristmasStoryRouteImport.update({
+  id: '/why-our-christmas-story',
+  path: '/why-our-christmas-story',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CreateIndexRoute = CreateIndexRouteImport.update({
@@ -81,9 +93,11 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aaravos': typeof AaravosRoute
   '/help': typeof HelpRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/legal': typeof LegalRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
+  '/why-our-christmas-story': typeof WhyOurChristmasStoryRoute
   '/create/$node': typeof CreateNodeRoute
   '/o/$token': typeof OTokenRoute
   '/p/$token': typeof PTokenRoute
@@ -94,9 +108,11 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aaravos': typeof AaravosRoute
   '/help': typeof HelpRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/legal': typeof LegalRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
+  '/why-our-christmas-story': typeof WhyOurChristmasStoryRoute
   '/create/$node': typeof CreateNodeRoute
   '/o/$token': typeof OTokenRoute
   '/p/$token': typeof PTokenRoute
@@ -108,9 +124,11 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/aaravos': typeof AaravosRoute
   '/help': typeof HelpRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/legal': typeof LegalRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
+  '/why-our-christmas-story': typeof WhyOurChristmasStoryRoute
   '/create/$node': typeof CreateNodeRoute
   '/o/$token': typeof OTokenRoute
   '/p/$token': typeof PTokenRoute
@@ -123,9 +141,11 @@ export interface FileRouteTypes {
     | '/'
     | '/aaravos'
     | '/help'
+    | '/how-it-works'
     | '/legal'
     | '/privacy'
     | '/terms'
+    | '/why-our-christmas-story'
     | '/create/$node'
     | '/o/$token'
     | '/p/$token'
@@ -136,9 +156,11 @@ export interface FileRouteTypes {
     | '/'
     | '/aaravos'
     | '/help'
+    | '/how-it-works'
     | '/legal'
     | '/privacy'
     | '/terms'
+    | '/why-our-christmas-story'
     | '/create/$node'
     | '/o/$token'
     | '/p/$token'
@@ -149,9 +171,11 @@ export interface FileRouteTypes {
     | '/'
     | '/aaravos'
     | '/help'
+    | '/how-it-works'
     | '/legal'
     | '/privacy'
     | '/terms'
+    | '/why-our-christmas-story'
     | '/create/$node'
     | '/o/$token'
     | '/p/$token'
@@ -163,9 +187,11 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AaravosRoute: typeof AaravosRoute
   HelpRoute: typeof HelpRoute
+  HowItWorksRoute: typeof HowItWorksRoute
   LegalRoute: typeof LegalRoute
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
+  WhyOurChristmasStoryRoute: typeof WhyOurChristmasStoryRoute
   CreateNodeRoute: typeof CreateNodeRoute
   OTokenRoute: typeof OTokenRoute
   PTokenRoute: typeof PTokenRoute
@@ -196,6 +222,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HelpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/legal': {
       id: '/legal'
       path: '/legal'
@@ -215,6 +248,13 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/why-our-christmas-story': {
+      id: '/why-our-christmas-story'
+      path: '/why-our-christmas-story'
+      fullPath: '/why-our-christmas-story'
+      preLoaderRoute: typeof WhyOurChristmasStoryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/create/': {
@@ -259,9 +299,11 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AaravosRoute: AaravosRoute,
   HelpRoute: HelpRoute,
+  HowItWorksRoute: HowItWorksRoute,
   LegalRoute: LegalRoute,
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
+  WhyOurChristmasStoryRoute: WhyOurChristmasStoryRoute,
   CreateNodeRoute: CreateNodeRoute,
   OTokenRoute: OTokenRoute,
   PTokenRoute: PTokenRoute,
