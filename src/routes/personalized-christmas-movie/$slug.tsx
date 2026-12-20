@@ -11,7 +11,7 @@ import {
 import { BRAND_NAME } from "@/lib/brand";
 import { HOW_PATH } from "@/lib/content/pages";
 import { ADDONS, formatPrice, LENGTHS } from "@/lib/pricing";
-import { absolute, breadcrumbs, faqPage, pageHead, PRICE_FROM, PRODUCT } from "@/lib/seo";
+import { absolute, breadcrumbs, faqPage, pageHead, PRICE_FROM, PRICE_TO, PRODUCT } from "@/lib/seo";
 
 export const Route = createFileRoute("/personalized-christmas-movie/$slug")({
   loader: ({ params }) => {
@@ -83,7 +83,7 @@ function Page() {
           <StartCta location={`landing_${l.slug}`} light />
         </div>
         <p className="mt-4 text-sm text-cream/70">
-          Movies from ${PRICE_FROM}, paid once · 14-day money-back guarantee
+          Movies ${PRICE_FROM} to ${PRICE_TO}, paid once · 14-day money-back guarantee
         </p>
       </PageHero>
 
