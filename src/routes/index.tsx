@@ -20,19 +20,32 @@ import {
   LENGTHS,
   orderDeadline,
 } from "@/lib/pricing";
-import { faqPage, pageHead, PRODUCT } from "@/lib/seo";
+import { faqPage, pageHead, productWithReviews } from "@/lib/seo";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
+/** How many reviews the page shows; the structured data describes exactly these. */
+const SHOWN_REVIEWS = 6;
+const reviewsQuery = { queryKey: ["reviews"], queryFn: api.reviews, staleTime: 600_000 };
+
 export const Route = createFileRoute("/")({
-  head: () =>
+  // Load the published reviews on the server so the Product data can carry their rating.
+  // Reviews must never hold the page up: after 2.5 s, or on any error, render without them.
+  loader: async ({ context }) => {
+    const reviews = await Promise.race([
+      context.queryClient.ensureQueryData(reviewsQuery).catch(() => [] as ReviewView[]),
+      new Promise<ReviewView[]>((r) => setTimeout(() => r([]), 2500)),
+    ]);
+    return { reviews: reviews.slice(0, SHOWN_REVIEWS) };
+  },
+  head: ({ loaderData }) =>
     pageHead({
       path: "/",
       title: `Personalized Christmas Movie | ${BRAND_NAME}`,
       description:
         "An animated Christmas movie starring your family, made from your story and a photo or two. Free preview, you approve the script, ready in 24 hours.",
       image: false,
-      schema: [PRODUCT, faqPage(GENERAL_FAQ)],
+      schema: [productWithReviews(loaderData?.reviews ?? []), faqPage(GENERAL_FAQ)],
     }),
   component: Landing,
 });
@@ -450,12 +463,12 @@ function Why() {
 
 /** Real, moderated reviews only. Hidden entirely until there are some. */
 function Reviews() {
-  const q = useQuery({ queryKey: ["reviews"], queryFn: api.reviews, staleTime: 600_000 });
+  const q = useQuery(reviewsQuery);
   if (!q.data?.length) return null;
   return (
     <Section kicker="Reviews" title="What families say">
       <ul className="grid gap-5 md:grid-cols-3">
-        {q.data.slice(0, 6).map((r, i) => (
+        {q.data.slice(0, SHOWN_REVIEWS).map((r, i) => (
           <ReviewCard key={i} r={r} />
         ))}
       </ul>
