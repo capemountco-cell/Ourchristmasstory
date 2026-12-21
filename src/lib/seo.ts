@@ -139,3 +139,32 @@ export const breadcrumbs = (crumbs: [string, string][]) => ({
     item: absolute(path),
   })),
 });
+
+/**
+ * The Product with real, published reviews: the same ones the page shows. With none, the
+ * Product is returned as is: never invent a rating to fill Google's "missing field" warnings.
+ */
+export function productWithReviews(
+  reviews: { author: string; rating: number; title: string; body: string; date: string }[],
+) {
+  if (!reviews.length) return PRODUCT;
+  const avg = reviews.reduce((s, r) => s + r.rating, 0) / reviews.length;
+  return {
+    ...PRODUCT,
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: avg.toFixed(1),
+      ratingCount: reviews.length,
+      bestRating: 5,
+      worstRating: 1,
+    },
+    review: reviews.map((r) => ({
+      "@type": "Review",
+      author: { "@type": "Person", name: r.author },
+      datePublished: r.date.slice(0, 10),
+      ...(r.title ? { name: r.title } : {}),
+      reviewBody: r.body,
+      reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 },
+    })),
+  };
+}
